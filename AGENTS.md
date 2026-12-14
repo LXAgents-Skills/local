@@ -9,7 +9,7 @@ updated: 2026-12-14
 # Agent Entry File
 
 > [!info] Audience
-> This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md`.
+> This file and everything under `.agents/` are written for AI agents working in this repository. Human-facing documentation lives in `README.md` and `wiki/`.
 
 This repository is `LXAgents-Skills/local`. Its product is the Agent Skills under `skills/`, shipped as the Claude Code plugin `lxagents-local`, which is also its own one-plugin marketplace. Each skill is installed as `lxagents-local:{skill-name}`. The skills cover local work across several organizations, kept in a global `{UserPath}/.agents/` workspace. There is no server and no build step.
 
@@ -25,8 +25,9 @@ This repository is `LXAgents-Skills/local`. Its product is the Agent Skills unde
 | `skills/{skill-name}/SKILL.md` | The product: one Agent Skill per folder, one subject each |
 | `SKILLS.md` | Index of this repository's skills with their triggers |
 | `.claude-plugin/` | `plugin.json` and `marketplace.json` |
-| `scripts/validate.sh` | Validates manifests, skills, and agent docs |
-| `README.md` | Human documentation |
+| `hooks/` | SessionStart hook printing `hooks/session-start.md` |
+| `scripts/validate.sh` | Validates manifests, skills, `SKILLS.md`, and agent docs |
+| `README.md`, `wiki/` | Human documentation; release notes will go in `wiki/logs/{Major}/{Minor}/{Patch}/` |
 | `.claude/CLAUDE.md` | Imports this file for Claude Code |
 
 ## Key Boundaries
@@ -36,12 +37,15 @@ This repository is `LXAgents-Skills/local`. Its product is the Agent Skills unde
 
 ## Documentation
 
-- [Plugin Layout](.agents/plugin/plugin-layout.md): manifests, skill folders, naming, and validation
+- [Plugin Layout](.agents/plugin/plugin-layout.md): manifests, skill folders, hook, naming, and validation
 - [Skill Set](.agents/plugin/skill-set.md): the five skills, what each owns, and what each defers
 
 ## Skills
 
 - [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): how this repository's agent docs are organized and kept current
+- [Add a Skill](.agents/skills/plugin/add-a-skill.md): add, rename, change, or remove a skill under `skills/`
+- [Validate the Plugin](.agents/skills/plugin/validate-plugin.md): check manifests, skills, `SKILLS.md`, and agent docs before committing
+- [Cut a Release](.agents/skills/release/cut-a-release.md): set the version and write the changelog, only with the owner's approval
 
 ## State and History
 
