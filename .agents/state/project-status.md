@@ -32,4 +32,4 @@ updated: 2026-12-14
 
 ## Last Change
 
-- [[2026-12-14-plugin-structure|Align the Repository with the Other Plugin Repositories]]
+- [[2026-12-14-repository-skill-folders|Move Repository Skills to Skill Folders]]

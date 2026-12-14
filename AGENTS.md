@@ -42,10 +42,10 @@ This repository is `LXAgents-Skills/local`. Its product is the Agent Skills unde
 
 ## Skills
 
-- [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md): how this repository's agent docs are organized and kept current
-- [Add a Skill](.agents/skills/plugin/add-a-skill.md): add, rename, change, or remove a skill under `skills/`
-- [Validate the Plugin](.agents/skills/plugin/validate-plugin.md): check manifests, skills, `SKILLS.md`, and agent docs before committing
-- [Cut a Release](.agents/skills/release/cut-a-release.md): set the version and write the changelog, only with the owner's approval
+- [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): how this repository's agent docs are organized and kept current
+- [Add a Skill](.agents/skills/add-a-skill/SKILL.md): add, rename, change, or remove a skill under `skills/`
+- [Validate the Plugin](.agents/skills/validate-plugin/SKILL.md): check manifests, skills, `SKILLS.md`, and agent docs before committing
+- [Cut a Release](.agents/skills/cut-a-release/SKILL.md): set the version and write the changelog, only with the owner's approval
 
 ## State and History
 
@@ -58,7 +58,7 @@ This repository is `LXAgents-Skills/local`. Its product is the Agent Skills unde
 ## Working Rules
 
 - Before starting a task, read Project Status and Open Work.
-- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/agent-docs/maintain-agent-docs.md).
+- After changing the repository, update the affected `.agents/` files and add a history entry, as described in [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md).
 - Never write the content of MCP servers, plugins, or external skills into this repository. This repository's own `skills/` are the only exception, because they are the product.
 - Never add or change `version` in `.claude-plugin/plugin.json` without the owner's approval.
 - Never write a link or identifier for an assistant or tool session into a file, commit, branch, tag, or pull request.
