@@ -1,13 +1,9 @@
 ---
-name: Add a Skill
+name: add-a-skill
 description: Add, rename, change, or remove a skill under skills/ and keep SKILLS.md and the docs in step. Use it for any change to skills/.
-tags:
-  - agents/skill
-  - area/plugin
-related:
-  - "[[plugin-layout]]"
-  - "[[skill-set]]"
-updated: 2026-12-14
+metadata:
+  tags: agents/skill area/plugin
+  updated: "2026-12-14"
 ---
 
 # Add a Skill
@@ -25,7 +21,7 @@ Adds or changes one skill in `skills/` so it validates, triggers, and stays inde
 3. Write the body: one subject, complete on its own. Name a neighbouring subject's owner (a skill of this plugin or of another plugin) instead of restating it ([[skill-set]]). Put long formats in `skills/{skill-name}/references/`.
 4. Add or update the skill's row in `SKILLS.md`, sorted by name, and the Skills count in its Plugins table.
 5. Update [[skill-set]], `README.md`, `wiki/information/architecture.md`, and `hooks/session-start.md` if the skill should be named at session start.
-6. Add a history entry ([[maintain-agent-docs]]).
+6. Add a history entry ([Maintain Agent Docs](../maintain-agent-docs/SKILL.md)).
 
 ## Changing, Renaming, Removing
 
@@ -37,4 +33,4 @@ Adds or changes one skill in `skills/` so it validates, triggers, and stays inde
 
 ## Verification
 
-- [[validate-plugin]] passes.
+- [Validate the Plugin](../validate-plugin/SKILL.md) passes.
