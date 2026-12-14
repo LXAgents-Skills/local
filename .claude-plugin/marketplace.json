@@ -1,0 +1,11 @@
+{
+  "name": "lxagents-local",
+  "owner": { "name": "LXAgents" },
+  "plugins": [
+    {
+      "name": "lxagents-local",
+      "source": "./",
+      "description": "Skills for local work across several organizations: the global {UserPath}/.agents/ workspace, org isolation, escalation reports, task tracking, and the SKILLS.md index."
+    }
+  ]
+}
