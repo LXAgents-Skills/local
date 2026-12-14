@@ -22,6 +22,7 @@ updated: 2026-12-14
 
 ## Rules
 
+- `AGENTS.md` and `.agents/**` are for AI agents; human pages live in `README.md` and `wiki/`.
 - These docs describe only this repository. Other repositories and plugins are named in plain text, never linked.
 - File names are lowercase kebab-case and unique across `.agents/`. Inside `.agents/`, link with wikilinks by file name. `AGENTS.md` uses relative Markdown links.
 - Every file starts with frontmatter: `name`, `description`, one type tag, `updated`.
@@ -29,7 +30,7 @@ updated: 2026-12-14
 ## Steps
 
 1. Read `AGENTS.md`, [[project-status]], and [[open-work]].
-2. When a skill is added, renamed, removed, or its description changes, update `SKILLS.md`, [[skill-set]], and [[project-status]] in the same commit.
+2. For any change to `skills/`, follow [[add-a-skill]].
 3. Record a significant choice as a decision and add it to [[decisions-index]].
 4. At the end, write a history entry, add it to the top of [[history-index]], and update the Last Change link in [[project-status]].
-5. Run `scripts/validate.sh` and fix every failure.
+5. Run [[validate-plugin]] and fix every failure.

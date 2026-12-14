@@ -11,3 +11,4 @@ updated: 2026-12-14
 | ID | Decision | Date |
 |----|----------|------|
 | 0001 | [[0001-split-into-five-skills\|Split the local workspace instructions into five deferring skills]] | 2026-12-14 |
+| 0002 | [[0002-always-on-session-start-hook\|Point every session at SKILLS.md through a SessionStart hook]] | 2026-12-14 |

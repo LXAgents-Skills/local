@@ -16,6 +16,8 @@ updated: 2026-12-14
 - `skills/multi-org-workspace/`, `skills/org-isolation/`, `skills/escalation-reports/`, `skills/task-tracking/`, `skills/skills-index/`: complete, see [[skill-set]]
 - `SKILLS.md`: lists the five skills, see [[plugin-layout]]
 - Plugin and marketplace manifests: complete, see [[plugin-layout]]
+- SessionStart hook pointing sessions at `SKILLS.md` and the skills: complete, see [[plugin-layout]]
+- `wiki/` overview, architecture, install, and add-a-skill pages: complete
 
 ## Build and Test Health
 
@@ -30,4 +32,4 @@ updated: 2026-12-14
 
 ## Last Change
 
-- [[2026-12-14-local-workspace-skills|Add the Local Workspace Skills]]
+- [[2026-12-14-plugin-structure|Align the Repository with the Other Plugin Repositories]]

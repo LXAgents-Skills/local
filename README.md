@@ -24,9 +24,17 @@ state, and git conventions to them.
 In Claude Code:
 
 ```text
-/plugin marketplace add LXAgents-Skills/local
-/plugin install lxagents-local@lxagents-local
+/plugin install lxagents-local --marketplace LXAgents-Skills/local
 ```
+
+Or from a clone: `claude --plugin-dir <clone>`. See
+[Install](wiki/guides/install-by-git-clone.md).
+
+## Documentation
+
+- [Overview](wiki/information/overview.md)
+- [Architecture](wiki/information/architecture.md)
+- [Add a skill](wiki/guides/add-a-skill.md)
 
 ## Validate
 
