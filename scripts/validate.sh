@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Validate this skill repository: plugin manifests, every skills/*/SKILL.md, and the
-# agent docs (AGENTS.md and .agents/**). Prints one line per problem; exits 1 if any.
+# Validate this skill repository: plugin manifests, every skills/*/SKILL.md, the
+# agent docs (AGENTS.md and .agents/**), and SKILLS.md. Prints one line per problem; exits 1 if any.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 
@@ -45,6 +45,19 @@ if [ -d .agents ]; then
   done
   dups=$(find .agents -name '*.md' -exec basename {} \; | sort | uniq -d)
   [ -z "$dups" ] || problem "duplicate file names under .agents/: $dups"
+fi
+
+# 4. SKILLS.md indexes every skill, and every path it names exists.
+if [ -f SKILLS.md ]; then
+  for dir in skills/*/; do
+    [ -d "$dir" ] || continue
+    grep -q "\`${dir}SKILL.md\`" SKILLS.md || problem "SKILLS.md has no row for ${dir}SKILL.md"
+  done
+  for p in $(grep -o '`skills/[^`]*`' SKILLS.md | tr -d '`'); do
+    [ -e "$p" ] || problem "SKILLS.md names $p, which does not exist"
+  done
+else
+  problem "SKILLS.md is missing"
 fi
 
 if [ "$fail" -eq 0 ]; then echo "OK: $count skill(s) valid"; fi
