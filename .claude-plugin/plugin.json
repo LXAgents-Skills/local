@@ -1,0 +1,9 @@
+{
+  "name": "lxagents-local",
+  "displayName": "LXAgents Local",
+  "description": "Skills for local work across several organizations: the global {UserPath}/.agents/ workspace, org isolation, escalation reports, task tracking, and the SKILLS.md index.",
+  "author": { "name": "LXAgents" },
+  "repository": "https://github.com/LXAgents-Skills/local",
+  "license": "MIT",
+  "keywords": ["skills", "agent-skills", "lxagents", "workspace", "multi-org"]
+}
