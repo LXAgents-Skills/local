@@ -4,9 +4,8 @@
    kebab-case, at most 64 characters.
 2. Give it frontmatter with `name` and a one-line `description` that says what the skill owns
    and when to use it.
-3. Keep it to one subject. Where a neighbouring subject already has a skill, here or in another
-   plugin, name that skill instead of repeating it.
-4. Add a row for it to `SKILLS.md`.
+3. Keep it to one subject, and never name another skill: state the fact it needs.
+4. Add its entry to `skills/auto/SKILL.md`: title, id, description, trigger, untrigger.
 5. Run `./scripts/validate.sh` and `claude plugin validate .`.
 
 Renaming or removing a skill breaks anyone who calls `lxagents-local:{old-name}`, so treat it

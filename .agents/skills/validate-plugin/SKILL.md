@@ -1,6 +1,6 @@
 ---
 name: validate-plugin
-description: Checks the plugin manifests, the skill frontmatter, SKILLS.md paths, and the agent docs. Use it before every commit that touches skills/, SKILLS.md, .claude-plugin/, hooks/, AGENTS.md, or .agents/.
+description: Checks the plugin manifests, the skill frontmatter, the `skills/auto` index, and the agent docs. Use it before every commit that touches skills/, .claude-plugin/, hooks/, AGENTS.md, or .agents/.
 metadata:
   tags: agents/skill area/plugin
   updated: "2026-12-14"
@@ -26,5 +26,5 @@ metadata:
 
 ## Verification
 
-- Step 1 prints `OK: {n} skill(s) valid` and exits 0. It also fails when a `SKILLS.md` path does not exist or a skill has no `SKILLS.md` row.
+- Step 1 prints `OK: {n} skill(s) valid` and exits 0. It also fails when `skills/auto` lacks a skill, carries a different description, or another skill names a skill.
 - Step 2 prints `Validation passed` or `Validation passed with warnings`. Accepted warnings are listed in [[known-issues]].

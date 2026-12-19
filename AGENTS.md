@@ -23,28 +23,28 @@ This repository is `LXAgents-Skills/local`. Its product is the Agent Skills unde
 | Path | Purpose |
 |------|---------|
 | `skills/{skill-name}/SKILL.md` | The product: one Agent Skill per folder, one subject each |
-| `SKILLS.md` | Index of this repository's skills with their triggers |
+| `skills/auto/SKILL.md` | Index of every skill: title, id, description, trigger, untrigger; printed at session start |
 | `.claude-plugin/` | `plugin.json` and `marketplace.json` |
-| `hooks/` | SessionStart hook printing `hooks/session-start.md` |
-| `scripts/validate.sh` | Validates manifests, skills, `SKILLS.md`, and agent docs |
+| `hooks/` | SessionStart hook printing `skills/auto/SKILL.md` |
+| `scripts/validate.sh` | Validates manifests, skills, `skills/auto`, and agent docs |
 | `README.md`, `wiki/` | Human documentation; release notes will go in `wiki/logs/{Major}/{Minor}/{Patch}/` |
 | `.claude/CLAUDE.md` | Imports this file for Claude Code |
 
 ## Key Boundaries
 
-- Each skill owns one subject and defers every other subject to the skill that owns it. See [Skill Set](.agents/plugin/skill-set.md).
-- Adding, renaming, removing, or redescribing a skill updates `SKILLS.md` in the same commit.
+- Each skill owns one subject and stands alone: it never names another skill. Only `skills/auto/SKILL.md` lists skills together. See [Skill Set](.agents/plugin/skill-set.md).
+- Adding, renaming, removing, or redescribing a skill updates `skills/auto/SKILL.md` in the same commit.
 
 ## Documentation
 
 - [Plugin Layout](.agents/plugin/plugin-layout.md): manifests, skill folders, hook, naming, and validation
-- [Skill Set](.agents/plugin/skill-set.md): the five skills, what each owns, and what each defers
+- [Skill Set](.agents/plugin/skill-set.md): the four skills plus `auto`, and what each owns
 
 ## Skills
 
 - [Maintain Agent Docs](.agents/skills/maintain-agent-docs/SKILL.md): how this repository's agent docs are organized and kept current
 - [Add a Skill](.agents/skills/add-a-skill/SKILL.md): add, rename, change, or remove a skill under `skills/`
-- [Validate the Plugin](.agents/skills/validate-plugin/SKILL.md): check manifests, skills, `SKILLS.md`, and agent docs before committing
+- [Validate the Plugin](.agents/skills/validate-plugin/SKILL.md): check manifests, skills, `skills/auto`, and agent docs before committing
 - [Cut a Release](.agents/skills/cut-a-release/SKILL.md): set the version and write the changelog, only with the owner's approval
 
 ## State and History

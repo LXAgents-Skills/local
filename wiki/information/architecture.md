@@ -9,9 +9,9 @@ This repository is a Claude Code plugin made of markdown. Nothing is compiled, s
 | `.claude-plugin/plugin.json` | The plugin: name `lxagents-local`, description, author, licence. No version until the first release. |
 | `.claude-plugin/marketplace.json` | A marketplace with one plugin, this repository (`source: "./"`) |
 | `skills/{skill}/SKILL.md` | One skill each; `task-tracking` keeps its file formats in `references/` |
-| `SKILLS.md` | Index of this plugin's skills: path, when to read, when not to |
-| `hooks/` | A SessionStart hook that prints `hooks/session-start.md` |
-| `scripts/validate.sh` | Checks the manifests, every skill's frontmatter, `SKILLS.md`, and the agent docs |
+| `skills/auto/SKILL.md` | Index of every skill: title, id, description, trigger, untrigger |
+| `hooks/` | A SessionStart hook that prints `skills/auto/SKILL.md` |
+| `scripts/validate.sh` | Checks the manifests, every skill's frontmatter, `skills/auto`, and the agent docs |
 | `AGENTS.md`, `.agents/` | Docs for AI agents working on this repository |
 | `wiki/` | These pages |
 
@@ -19,23 +19,23 @@ This repository is a Claude Code plugin made of markdown. Nothing is compiled, s
 
 ```text
 {UserPath}/.agents/        not a git repository; never holds a clone
-  AGENTS.md  SKILLS.md
+  AGENTS.md
   state/  history/  decisions/
   orgs/  reports/  tasks/  progress/  plugins/
   {Org-Name}/AGENTS.md  {Org-Name}/.agents/
 ```
 
 Repositories are cloned wherever their org file says. Each keeps its own `AGENTS.md` and
-`.agents/`, maintained by the `agents-memory` skill.
+`.agents/`.
 
 ## How a skill is chosen
 
 Each skill's `description` names its own trigger, so a client loads it when the conversation
 matches. Two things make that cheaper and more reliable:
 
-- `SKILLS.md` lists every available skill with its trigger, so an agent reads one file instead
-  of listing every installed skill. The `skills-index` skill says how to build and refresh it.
-- The SessionStart hook reminds every session to read `SKILLS.md` and to declare the org first.
+- `skills/auto/SKILL.md` lists every skill with its trigger and untrigger, so an agent reads one file instead
+  of listing every installed skill. The SessionStart hook prints it at the start of every session.
+- Each skill stands alone and never names another; only `auto` lists them together.
 
 ## One subject per skill
 
