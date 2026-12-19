@@ -12,8 +12,7 @@ description: Declaring the organization a local session works in, validating it 
    question the run waits for, because every later path depends on it.
 2. Read `{UserPath}/.agents/orgs/center.md` and confirm the declared org is listed.
 3. Read `{UserPath}/.agents/orgs/{org-name}.md` for its `Path` and repository table.
-4. Read the org's `AGENTS.md` and `.agents/state/`, then the target repository's agent docs
-   as the `agents-memory` skill directs.
+4. Read the org's `AGENTS.md` and `.agents/state/`, then the target repository's agent docs.
 
 If the org is not in the registry, do not guess it from a folder name. Add it only when the
 user confirms its name, path, and repositories.
@@ -55,8 +54,7 @@ Org file repositories table:
   in that org's repositories.
 - Related orgs are separate orgs. `OrgA`, `OrgA-Agents`, and `OrgA-Playground` never share
   files, links, or a session.
-- Once the repository is identified, stay in it. Repository-level isolation rules are the
-  `agents-memory` skill's; follow them.
+- Once the repository is identified, stay in it: read and change only its own files.
 - Another org may be named only at the contract level: an API endpoint, a package name, an
   environment variable name. Never link into its `.agents/`.
 - A decision that affects several orgs is recorded in each affected org, from that org's
@@ -65,5 +63,6 @@ Org file repositories table:
 ## When the work needs to leave
 
 Leaving the declared org, or the identified repository, needs the user's explicit
-re-declaration. Do not decide it yourself, even in an autonomous run: write a report with
-the `escalation-reports` skill and stop that part of the work until the user answers.
+re-declaration. Do not decide it yourself, even in an autonomous run: write an
+escalation report in `{UserPath}/.agents/reports/` (one file per escalation, listed in
+`reports/center.md`) and stop that part of the work until the user answers.
