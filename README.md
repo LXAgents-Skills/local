@@ -5,7 +5,7 @@ in one global workspace folder, `{UserPath}/.agents/`. Every folder in `skills/`
 skill; the repository is also its own one-plugin marketplace.
 
 - **Plugin:** `lxagents-local`
-- **Skills:** namespaced as `lxagents-local:{skill-name}`; see [SKILLS.md](SKILLS.md)
+- **Skills:** namespaced as `lxagents-local:{skill-name}`; see [skills/auto/SKILL.md](skills/auto/SKILL.md)
 
 | Skill | Covers |
 |-------|--------|
@@ -13,11 +13,9 @@ skill; the repository is also its own one-plugin marketplace.
 | `org-isolation` | Declaring the org, the org registry, and staying inside one org and repository |
 | `escalation-reports` | Reporting and waiting before work crosses an org or repository boundary |
 | `task-tracking` | One task file and one progress file per task, with hubs |
-| `skills-index` | Building and refreshing `SKILLS.md` |
+| `auto` | Index of every skill with trigger and untrigger, printed at session start |
 
-These skills assume the `lxagents-memory`, `lxagents-agentic`, and
-`lxagents-shared-instruction` plugins are installed: they defer repository memory, run
-state, and git conventions to them.
+Each skill stands alone and names no other skill.
 
 ## Install
 

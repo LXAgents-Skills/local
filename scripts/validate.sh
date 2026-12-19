@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Validate this skill repository: plugin manifests, every skills/*/SKILL.md, the
-# agent docs (AGENTS.md and .agents/**), and SKILLS.md. Prints one line per problem; exits 1 if any.
+# agent docs (AGENTS.md and .agents/**), and skills/auto. Prints one line per problem; exits 1 if any.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 
@@ -47,18 +47,30 @@ if [ -d .agents ]; then
   [ -z "$dups" ] || problem "duplicate file names under .agents/: $dups"
 fi
 
-# 4. SKILLS.md indexes every skill, and every path it names exists.
-if [ -f SKILLS.md ]; then
+# 4. skills/auto lists every skill, with the id and description the skill itself carries.
+auto=skills/auto/SKILL.md
+if [ -f "$auto" ]; then
+  plugin=$(sed -n 's/.*"name": *"\([^"]*\)".*/\1/p' .claude-plugin/plugin.json | head -n1)
   for dir in skills/*/; do
     [ -d "$dir" ] || continue
-    grep -q "\`${dir}SKILL.md\`" SKILLS.md || problem "SKILLS.md has no row for ${dir}SKILL.md"
+    skill=$(basename "$dir")
+    [ "$skill" = auto ] && continue
+    grep -qF "\`${plugin}:${skill}\`" "$auto" || problem "$auto has no entry for ${plugin}:${skill}"
+    d=$(awk 'NR==1{next} /^---$/{exit} /^description:/{sub(/^description: */,""); print; exit}' "${dir}SKILL.md")
+    grep -qF -- "- **Description:** $d" "$auto" || problem "$auto: description of $skill differs from its SKILL.md"
   done
-  for p in $(grep -o '`skills/[^`]*`' SKILLS.md | tr -d '`'); do
-    [ -e "$p" ] || problem "SKILLS.md names $p, which does not exist"
+  for id in $(grep -o '^- \*\*Id:\*\* `[^`]*`' "$auto" | sed 's/.*`\(.*\)`/\1/'); do
+    [ -d "skills/${id#*:}" ] || problem "$auto lists $id, which has no folder under skills/"
   done
 else
-  problem "SKILLS.md is missing"
+  problem "$auto is missing"
 fi
+
+# 5. A skill stands alone: only skills/auto may name another skill.
+for file in skills/*/SKILL.md; do
+  [ "$file" = "$auto" ] && continue
+  grep -nE "the \`[a-z0-9-]+\` skill|\`${plugin}:[a-z0-9-]+\`" "$file" >/dev/null 2>&1 && problem "$file names another skill; only $auto may"
+done
 
 if [ "$fail" -eq 0 ]; then echo "OK: $count skill(s) valid"; fi
 exit "$fail"

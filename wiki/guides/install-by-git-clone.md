@@ -33,5 +33,4 @@ A client that reads Agent Skills can load those folders directly.
 ## First run
 
 The first session in a new workspace creates `{UserPath}/.agents/` and its hubs, as the
-`multi-org-workspace` skill describes, and builds `{UserPath}/.agents/SKILLS.md` with the
-`skills-index` skill.
+`multi-org-workspace` skill describes.

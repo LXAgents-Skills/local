@@ -19,13 +19,13 @@ All four live under `{UserPath}/.agents/`. Exact formats: [references/file-forma
 
 ## What this does not replace
 
-- **The run's handover.** While an autonomous run is in flight, the `state-manager` skill's
-  handover is the exact resume point: branch, HEAD, retry counters. The progress file keeps
-  the task-level view (which steps are done, what is next) and names the repository whose
-  handover to read. Never copy the handover into it.
-- **A repository's plan and record.** Work inside a repository is still planned with the
-  `plan-creator` skill and recorded in that repository's `.agents/` as `agents-memory`
-  directs. The task file says which repositories the task touched, nothing more.
+- **The run's handover.** While an autonomous run is in flight, its own handover is the
+  exact resume point: branch, HEAD, retry counters. The progress file keeps the task-level
+  view (which steps are done, what is next) and names the repository whose handover to
+  read. Never copy the handover into it.
+- **A repository's plan and record.** Work inside a repository is planned and recorded in
+  that repository's own `.agents/`. The task file says which repositories the task touched,
+  nothing more.
 
 ## Naming
 
@@ -44,7 +44,7 @@ All four live under `{UserPath}/.agents/`. Exact formats: [references/file-forma
    step met in the task file. Update both hubs.
 3. **Done.** Set `done` with a completion timestamp in both files. Update both hubs.
 4. **Resume after an interruption.** Read `progress/center.md`, then the active task's
-   progress file. If a run was in flight, read its handover with `state-manager` and trust
+   progress file. If a run was in flight, read its handover and trust
    the repository over both. Continue from Next Actions; do not restart.
 
 ## Cleanup (only on confirmation)

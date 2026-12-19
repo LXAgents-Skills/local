@@ -9,14 +9,14 @@ updated: 2026-12-14
 # Project Status
 
 > [!abstract] Snapshot
-> The Claude Code plugin `lxagents-local` holds five skills for local work across several organizations, plus a `SKILLS.md` index. It is unversioned until the owner approves a first version.
+> The Claude Code plugin `lxagents-local` holds four skills for local work across several organizations, plus the `auto` index. It is unversioned until the owner approves a first version.
 
 ## Implemented Capabilities
 
-- `skills/multi-org-workspace/`, `skills/org-isolation/`, `skills/escalation-reports/`, `skills/task-tracking/`, `skills/skills-index/`: complete, see [[skill-set]]
-- `SKILLS.md`: lists the five skills, see [[plugin-layout]]
+- `skills/multi-org-workspace/`, `skills/org-isolation/`, `skills/escalation-reports/`, `skills/task-tracking/`: complete, see [[skill-set]]
+- `skills/auto/`: lists every skill, read at session start, see [[plugin-layout]]
 - Plugin and marketplace manifests: complete, see [[plugin-layout]]
-- SessionStart hook pointing sessions at `SKILLS.md` and the skills: complete, see [[plugin-layout]]
+- SessionStart hook printing `skills/auto/SKILL.md`: complete, see [[plugin-layout]]
 - `wiki/` overview, architecture, install, and add-a-skill pages: complete
 
 ## Build and Test Health

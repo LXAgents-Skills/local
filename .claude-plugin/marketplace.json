@@ -5,7 +5,7 @@
     {
       "name": "lxagents-local",
       "source": "./",
-      "description": "Skills for local work across several organizations: the global {UserPath}/.agents/ workspace, org isolation, escalation reports, task tracking, and the SKILLS.md index."
+      "description": "Skills for local work across several organizations: the global {UserPath}/.agents/ workspace, org isolation, escalation reports, and task tracking, with an auto index of every skill."
     }
   ]
 }

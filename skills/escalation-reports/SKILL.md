@@ -9,9 +9,8 @@ Crossing an org or repository boundary is never decided autonomously. It is the 
 question that waits for the user, so it is written down where the user will find it.
 
 This flow replaces asking in chat for this kind of decision only. Every other ambiguity is
-resolved with the agentic `decision-maker` skill, without waiting. The run's own escalation
-note still goes in the agentic workspace as the `state-manager` skill directs; the report
-here is the durable record the user reads.
+resolved without waiting. A run's own escalation note, if it keeps one, is a separate file;
+the report here is the durable record the user reads.
 
 ## Files
 
@@ -49,7 +48,8 @@ Recommended: {n}, because {reason}
 3. Stop the work that depends on the crossing. Continue any work that does not.
 4. Tell the user where the report is.
 5. Proceed only after the user's explicit approval, and only in the scope it names. If the
-   user re-declares another org, start again with the `org-isolation` skill.
+   user re-declares another org, start again: validate it against the org registry in
+   `{UserPath}/.agents/orgs/` and stay inside it.
 6. On resolution, set the report's status and decision, and update its row in `center.md`.
 
 ## Cleanup

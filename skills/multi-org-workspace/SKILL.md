@@ -10,33 +10,25 @@ than one repository: cross-org state, the organization registry, task tracking, 
 escalation reports. It is a plain folder, **not a git repository**, and it never contains a
 repository clone.
 
-## Who owns what
+## What this covers
 
-This skill owns the workspace and org levels only. Everything else has an owner already;
-use that skill and do not restate it here or in any file you write.
-
-| Subject | Owner |
-|---|---|
-| A repository's `AGENTS.md` and `.agents/` (layout, frontmatter, state, history, decisions, bootstrap) | `agents-memory` skill (plugin `lxagents-memory`) |
-| In-flight run state: decision log, handover, escalation notes | `workspace` and `state-manager` skills (plugin `lxagents-agentic`) |
-| Declaring the org, the org registry, isolation | `org-isolation` skill (this plugin) |
-| Tasks and progress | `task-tracking` skill (this plugin) |
-| Cross-org or cross-repo escalation | `escalation-reports` skill (this plugin) |
-| Which skill to read, and when | `SKILLS.md`, built by the `skills-index` skill (this plugin) |
+The workspace and org levels only: the layout below, the org registry in `orgs/`, task and
+progress tracking, and escalation reports. A repository's own `AGENTS.md` and `.agents/`, and
+the in-flight state of an autonomous run, are outside it: the repository documents itself,
+and run state stays outside every repository.
 
 ## Layout
 
 ```text
 {UserPath}/.agents/                 global workspace, not a git repository
   AGENTS.md                         workspace entry point
-  SKILLS.md                         skill index (skills-index skill)
   plugins/                          plugin sources, one copy for every org and repo
   state/                            project-status.md, open-work.md, known-issues.md
   history/                          history-index.md, {YYYY}/{MM}/
   decisions/                        decisions-index.md, {NNNN}-{slug}.md
-  tasks/  progress/                 task-tracking skill
-  orgs/                             org-isolation skill
-  reports/                          escalation-reports skill
+  tasks/  progress/                 one task file and one progress file per task
+  orgs/                             the org registry
+  reports/                          escalation reports
   {Org-Name}/                       one folder per organization
     AGENTS.md                       org entry point
     .agents/                        state/, history/, decisions/, skills/ (optional)
@@ -46,8 +38,8 @@ use that skill and do not restate it here or in any file you write.
   The workspace `AGENTS.md` sits in `{UserPath}/.agents/` itself, beside `state/`.
 - Repositories are cloned wherever the org file's `Path` says, never inside
   `{UserPath}/.agents/`. A repository's identity is its remote, not its location.
-- Never put a `.git` in `{UserPath}/.agents/` or any folder under it. Keeping it outside
-  every work tree is what lets the agentic `workspace` skill accept it as a candidate.
+- Never put a `.git` in `{UserPath}/.agents/` or any folder under it. It stays outside
+  every work tree.
 
 ## Three levels, one writer each
 
@@ -55,12 +47,12 @@ use that skill and do not restate it here or in any file you write.
 |---|---|---|
 | More than one org | `{UserPath}/.agents/` | Cross-org decision, workspace task |
 | More than one repository in one org | `{UserPath}/.agents/{Org-Name}/.agents/` | Org-wide release, org policy |
-| One repository | `{Repo-Root}/.agents/`, as `agents-memory` directs | Code change, repo decision |
+| One repository | `{Repo-Root}/.agents/` | Code change, repo decision |
 
 - Write each fact at the one level that owns it. Never copy it to another level; a higher
   level names the lower one in plain text.
 - The workspace and org levels use the same file shapes as repository level (state files,
-  history entries, decision records, frontmatter). Take those shapes from `agents-memory`.
+  history entries, decision records, frontmatter).
 - Before a task is reported done, update the state and history of every level it affected.
 
 ## Resolve {UserPath}
@@ -86,16 +78,16 @@ Before writing at the workspace or org level, check that its folder has:
 - `history/history-index.md`;
 - `decisions/decisions-index.md`;
 - at workspace level also `orgs/center.md`, `reports/center.md`, `tasks/center.md`,
-  `progress/center.md`, and `SKILLS.md`.
+  and `progress/center.md`.
 
-Create what is missing, in the shapes the owning skill gives. Leave compliant files alone.
+Create what is missing, in the same shapes as repository level. Leave compliant files alone.
 
 ## Never
 
 - Write about one org in another org's folder, or link between two orgs' `.agents/`.
 - Create one `AGENTS.md` or `.agents/` shared by several orgs.
 - Put repo-level content in an org folder, or org-level content in a repository.
-- Write run state (decision log, handover) into a repository; the agentic `workspace` skill
-  says where it goes.
+- Write run state (decision log, handover) into a repository; keep it outside every
+  repository.
 - Copy the content of an MCP server, plugin, or skill into any repository. Read it where it
   is installed.
